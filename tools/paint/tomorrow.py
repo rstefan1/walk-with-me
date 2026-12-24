@@ -435,7 +435,7 @@ def boat(width=130, tones=None):
     return sheet.picture(), (x, 86)
 
 
-def dandelions(blown=False, width=270, tall=450):
+def dandelions(blown=False, width=340, tall=450):
     """Dandelions taller than people. When a child blows, the seeds fly and only the stalks are left, bent aside."""
     sheet = Sheet(width, tall)
     low = tall - 6
