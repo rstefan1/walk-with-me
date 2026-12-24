@@ -64,10 +64,49 @@ async function enter(index, told) {
   if (BOARDS[index + 1]) card(BOARDS[index + 1].chapter);
 }
 
-/** The picture of a chapter; it is asked for while the board before it is played. */
+/**
+ * The picture of a chapter. The file is asked for while the board before it is played; all of them are painted on
+ * the one canvas of the veil, since a browser keeps an opened copy of every picture it has shown on the page.
+ */
 const cards = {};
 function card(chapter) {
-  return cards[chapter.number] = cards[chapter.number] || new Promise(ready => { const image = new Image(); image.onload = () => ready(image); image.onerror = () => { delete cards[chapter.number]; ready(null); }; image.src = 'assets/cards/' + chapter.number + '.jpg'; });
+  const number = chapter.number;
+  for (const other of Object.keys(cards)) if (Math.abs(other - number) > 1) delete cards[other];
+  return cards[number] = cards[number] || new Promise(ready => {
+    const ask = new XMLHttpRequest(), lost = () => { delete cards[number]; ready(null); };
+    ask.open('GET', 'assets/cards/' + number + '.jpg');
+    ask.responseType = 'blob';
+    ask.onload = () => ask.status < 400 ? ready(ask.response) : lost();
+    ask.onerror = lost;
+    ask.send();
+  });
+}
+
+/** Opens a file with a picture. Old browsers know only the way through an image. */
+function open(file) {
+  if (window.createImageBitmap) return createImageBitmap(file);
+  return new Promise((ready, lost) => {
+    const image = new Image(), url = URL.createObjectURL(file);
+    image.onload = () => { URL.revokeObjectURL(url); ready(image); };
+    image.onerror = lost;
+    image.src = url;
+  });
+}
+
+let turn = 0;
+/** Paints the picture of a chapter on the veil, or empties it. */
+async function paint(chapter) {
+  const mine = ++turn, sheet = $('veil').querySelector('canvas');
+  if (!chapter) { sheet.width = sheet.height = 0; return; }
+  try {
+    const file = await card(chapter), picture = file && await open(file);
+    if (picture && mine === turn) {
+      sheet.width = picture.width;
+      sheet.height = picture.height;
+      sheet.getContext('2d').drawImage(picture, 0, 0);
+    }
+    if (picture && picture.close) picture.close();
+  } catch (error) { console.error(error); }
 }
 
 /** The name of a board on the veil between two boards. */
@@ -86,8 +125,7 @@ async function pass(index) {
   remember();
   name(BOARDS[index]);
   // Without its picture the veil is one colour: nobody waits long for it.
-  const picture = await Promise.race([card(BOARDS[index].chapter), wait(0.5)]);
-  $('veil').style.backgroundImage = picture ? 'url(' + picture.src + ')' : '';
+  await Promise.race([paint(BOARDS[index].chapter), wait(0.5)]);
   $('veil').classList.add('on');
   await wait(2);
   for (;;) {
@@ -102,6 +140,8 @@ async function pass(index) {
   controls();
   $('veil').classList.remove('on');
   tune();
+  // Once it has faded, the picture leaves the memory too.
+  setTimeout(() => { if (mode !== 'pass') paint(null); }, 700);
 }
 
 function remember() { if (!trial) keep(state); }
