@@ -47,6 +47,9 @@ kbd { display: inline-block; min-width: 1.9em; padding: .1em .5em .2em; margin: 
 #prompt:not(:last-child) { margin-bottom: 8px; }
 #prompt p { margin: 0; }
 #prompt kbd { margin-right: .35em; }
+#prompt b { font-weight: inherit; }
+#prompt i { font-style: normal; }
+#prompt b:not([hidden]) + kbd { margin: 0 .15em 0 .4em; }
 #prompt p + p { margin-top: .25em; }
 #prompt p[hidden] { display: none; }
 .by-touch #prompt kbd { display: none; }
@@ -155,7 +158,7 @@ kbd { display: inline-block; min-width: 1.9em; padding: .1em .5em .2em; margin: 
   #prompt { font-size: .92em; }
 }
 /* On a small phone lying down there is no room between the buttons: the tip is above. */
-@media (orientation: landscape) and (max-width: 700px) { .by-touch #keys { left: 180px; right: 180px; bottom: 14px; } .by-touch #prompt { white-space: normal; text-align: center; } .by-touch #tip { position: fixed; top: 64px; left: 8vw; right: 8vw; padding-top: .3em; padding-bottom: .35em; font-size: .92em; } }
+@media (orientation: landscape) and (max-width: 700px) { .by-touch #keys { left: 180px; right: 180px; bottom: 14px; } .by-touch #prompt { white-space: normal; text-align: center; } .by-touch #prompt .told i { display: none; } .by-touch #tip { position: fixed; top: 64px; left: 8vw; right: 8vw; padding-top: .3em; padding-bottom: .35em; font-size: .92em; } }
 /* What a gesture does is said only there, so on a phone it has to fit under their feet, and on the smallest one over their heads. */
 @media (orientation: landscape) and (max-height: 440px) and (min-width: 701px) { .by-touch #keys { bottom: 8px; } .by-touch #tip { padding: .3em 1em .35em; font-size: .92em; } }
 @media (orientation: portrait) and (max-width: 520px) { .by-touch #tip { padding: .3em 1em .35em; font-size: .92em; } }

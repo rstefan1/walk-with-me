@@ -216,7 +216,15 @@ export class Words {
     if (prompt.hidden !== !(text || sweet)) prompt.hidden = !(text || sweet);
     if ((text || sweet) && this.asked !== text + '|' + sweet) {
       this.asked = text + '|' + sweet;
-      [text, sweet].forEach((words, k) => { prompt.children[k].hidden = !words; prompt.children[k].lastElementChild.textContent = words; });
+      // What has to be held says so before its key: "ține apăsat E: aprinde focul".
+      [text, sweet].forEach((words, k) => {
+        const line = prompt.children[k], [hold, , rest] = line.children, held = /^ține( apăsat|(?=:))/.exec(words);
+        line.hidden = !words;
+        hold.hidden = !held;
+        rest.textContent = held ? words.slice(held[0].length) : words;
+        // On a small phone there is only room for "ține: aprinde focul".
+        line.classList.toggle('told', Boolean(rest.textContent));
+      });
     }
     this.buttons(touch, text + '|' + sweet);
     const now = plays ? this.now(view) : null, bubble = $('bubble');
