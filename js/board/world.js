@@ -471,15 +471,20 @@ export class World extends Couple {
   /** What waits here for a gesture of theirs. */
   knot() { return this.knots.find(one => !this.flags[one.flag] && this.has(one) && this.beside(one, 250)); }
 
+  /** The hanging bridge they are at, as long as they do not hold hands. */
+  span() {
+    const b = this.me;
+    return this.stroll ? null : this.spots.find(one => one.kind === 'span' && this.has(one) && Math.abs(b.x - one.x) < one.half + 230 && Math.abs(b.y - one.y) < 60);
+  }
+
   /** What the heart would do here for them: a gesture that opens the way, or a hand on the hanging bridge. */
   heart() {
     const b = this.me;
     if (!b.on || this.scene || this.gesture || this.lost || (this.sled && this.sled.rides)) return null;
     const knot = this.knot();
     if (knot) return { what: 'gesture', thing: knot };
-    if (this.stroll) return null;
-    for (const one of this.spots) if (one.kind === 'span' && this.has(one) && Math.abs(b.x - one.x) < one.half + 230 && Math.abs(b.y - one.y) < 60) return { what: 'hands', thing: one };
-    return null;
+    const span = this.span();
+    return span ? { what: 'hands', thing: span } : null;
   }
 
   act() {

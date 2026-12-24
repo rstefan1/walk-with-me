@@ -20,7 +20,6 @@ export default {
       b.tip(60, 420, 'pumpkin');
       b.ball();
       b.say(-60, ['she', 'Se leagănă! Singură nu trec.'], ['he', 'Nici eu. Dă-mi mâna.']);
-      b.tip(-80, 420, 'hands');
       b.walk(600).span(760);
       b.memory(160, 'first-hands', 'Prima dată de mână').walk(900);
       b.go(b.x - 740, { wait: 'memory' });

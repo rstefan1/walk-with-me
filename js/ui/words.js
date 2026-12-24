@@ -2,7 +2,7 @@
 
 const $ = id => document.getElementById(id);
 const NAMES = { she: 'Ea', he: 'El', girl: 'Fetița', boy: 'Băiețelul' };
-const ASKS = { boost: 'ajutați-vă', ride: 'urcați în sanie', hands: 'țineți-vă de mână', put: 'pune aici', take: 'ia', turn: 'ține apăsat', gesture: 'ține apăsat', sit: 'așezați-vă' };
+const ASKS = { boost: 'ajutați-vă', ride: 'urcați în sanie', put: 'pune aici', take: 'ia', turn: 'ține apăsat', gesture: 'ține apăsat', sit: 'așezați-vă' };
 /** How things are done: with keys, or with the buttons on the screen. */
 export const TIPS = {
   move: ['WHO Mergi cu <kbd>←</kbd> și <kbd>→</kbd>', 'WHO Mergi cu săgețile de pe ecran'],
@@ -213,7 +213,6 @@ export class Words {
     if (this.ready !== ready) { this.ready = ready; $('act').classList.toggle('ready', ready); }
     if (this.warm !== warm) { this.warm = warm; $('love').classList.toggle('ready', warm); }
     const ride = this.world.board.ride, text = !chance || chance.what === 'talk' ? '' : chance.thing.ask || (chance.what === 'ride' && ride.kind === 'umbrella' ? 'țineți-vă bine' : ASKS[chance.what]), sweet = !love || love.thing.tip ? '' : love.thing.ask || ASKS[love.what];
-    this.both(love && love.what === 'hands' ? love.thing : null, touch);
     if (prompt.hidden !== !(text || sweet)) prompt.hidden = !(text || sweet);
     if ((text || sweet) && this.asked !== text + '|' + sweet) {
       this.asked = text + '|' + sweet;
@@ -242,20 +241,16 @@ export class Words {
     this.makeWay(view, bodies, said);
   }
 
-  /** Two keys together: both are shown, each lights up when it is held, and on the screen both buttons beat. */
-  both(span, touch) {
-    const { me, asks } = this.world, back = span && me.x > span.x + span.half - 60, way = !span ? 0 : back ? -1 : 1, [heart, plus, arrow] = $('prompt').children[1].children, pad = $('pad');
-    if (this.way !== way || this.fingers !== touch) {
+  /** Two keys together: each lights up in the tip when it is held, and on the screen both buttons beat. */
+  both(way) {
+    if (this.way !== way) {
       this.way = way;
-      this.fingers = touch;
-      plus.hidden = arrow.hidden = !way;
-      heart.textContent = way && touch ? '♥' : 'F';
-      arrow.textContent = back ? '←' : '→';
-      $('prompt').classList.toggle('both', Boolean(way));
-      pad.classList.toggle('left', way < 0);
-      pad.classList.toggle('right', way > 0);
+      $('tip').classList.toggle('both', Boolean(way));
+      $('pad').classList.toggle('left', way < 0);
+      $('pad').classList.toggle('right', way > 0);
     }
     if (!way) return;
+    const { asks } = this.world, [heart, arrow] = $('tip').getElementsByTagName('kbd');
     heart.classList.toggle('held', Boolean(asks.love));
     arrow.classList.toggle('held', asks.way === way);
   }
@@ -277,15 +272,18 @@ export class Words {
     hide(tip, met || (this.met !== undefined && time >= this.met && time - this.met < PATIENT));
   }
 
-  /** How something is done: shown in its place, once for every player; what a gesture does is said wherever it opens the way. */
+  /** How something is done: shown in its place, once for every player; what a gesture does is said wherever it opens the way, and so is how a hanging bridge is crossed. */
   advise(plays, touch) {
     const world = this.world, x = world.me.x, seen = this.state.seen, free = plays && !(world.sled && world.sled.rides);
-    const knot = free && !world.scene ? world.knot() : null, near = free ? world.board.tips.find(one => x > one.x0 && x < one.x1 && !seen[one.text] && world.has(one)) : null;
-    const tip = knot && knot.tip ? knot.tip : near ? near.text : null, element = $('tip');
+    const here = free && !world.scene ? world.knot() || world.span() : null, near = free ? world.board.tips.find(one => x > one.x0 && x < one.x1 && !seen[one.text] && world.has(one)) : null;
+    const tip = here && here.tip ? here.tip : near ? near.text : null, element = $('tip');
+    // Over a bridge they go to the end that is farther.
+    const way = tip !== 'hands' ? 0 : x > here.x + here.half - 60 ? -1 : 1;
     if (this.tip && this.tip !== tip) { if (world.time - this.since > 2) seen[this.tip] = true; this.tip = null; }
     if (tip && !this.tip) { this.tip = tip; this.since = world.time; }
     if (element.hidden !== !tip) element.hidden = !tip;
-    const key = tip ? tip + touch : null;
-    if (key && key !== this.told) { this.told = key; element.innerHTML = TIPS[tip][touch ? 1 : 0].replace('WHO', world.me.who === 'she' ? 'Tu o conduci pe ea.' : 'Tu îl conduci pe el.'); }
+    const key = tip ? tip + touch + way : null;
+    if (key && key !== this.told) { this.told = key; element.innerHTML = TIPS[tip][touch ? 1 : 0].replace('WHO', world.me.who === 'she' ? 'Tu o conduci pe ea.' : 'Tu îl conduci pe el.').replace(way < 0 ? '→' : '', way < 0 ? '←' : ''); }
+    this.both(way);
   }
 }

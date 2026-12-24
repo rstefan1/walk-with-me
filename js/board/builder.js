@@ -200,7 +200,7 @@ export class Builder {
   span(wide = 900, needs) {
     this.to(110, 0);
     const x0 = this.pin().x, y = this.y;
-    this.spots.push({ kind: 'span', x: x0 + wide / 2, y, half: wide / 2 + 10, needs });
+    this.spots.push({ kind: 'span', x: x0 + wide / 2, y, half: wide / 2 + 10, needs, tip: 'hands' });
     this.waters.push({ x0: x0 + 20, x1: x0 + wide - 20, y: y + 150 });
     this.gather(wide / 2, 130, 5, wide * 0.7, 0, y);
     this.basin(wide, 420);
