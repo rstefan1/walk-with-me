@@ -26,11 +26,22 @@ export class Couple extends Apart {
     this.gesture = this.scene = this.lost = null;
   }
 
+  /** The cliffs of the board: steep ground that is not the side of a hollow. */
+  steep() {
+    const { ground, waters } = this.board, out = [];
+    for (let k = 1; k < ground.length; k++) {
+      const [x0, y0] = ground[k - 1], [x1, y1] = ground[k];
+      if (Math.abs(y1 - y0) > 120 && Math.abs(y1 - y0) > 2 * (x1 - x0) && !waters.some(one => one.x0 < x1 + 60 && one.x1 > x0 - 60)) out.push([x0, x1]);
+    }
+    return out;
+  }
+
   /** Is the way open on the ground between two places? */
   open(x0, x1) {
     if (x0 > x1) [x0, x1] = [x1, x0];
+    for (const [from, to] of this.cliffs || (this.cliffs = this.steep())) if (from < x1 && to > x0) return false;
     for (const one of this.board.waters) if (one.x0 < x1 && one.x1 > x0 && !this.over((one.x0 + one.x1) / 2)) return false;
-    for (const block of this.blocks) if (this.solid(block) && !block.push && block.x + block.half > x0 && block.x - block.half < x1) return false;
+    for (const block of this.blocks) if (this.solid(block) && !block.locked && block.x + block.half > x0 && block.x - block.half < x1) return false;
     return true;
   }
 
@@ -76,8 +87,8 @@ export class Couple extends Apart {
         this.trail.push({ x: me.x, y: me.y, on: me.on, speed: Math.hypot(me.vx, me.vy), s: last ? last.s + Math.hypot(last.x - me.x, last.y - me.y) : 0 });
       }
     }
-    // A jump on open ground is not repeated: it walks on below.
-    const below = !me.on && you.on === 'ground' && me.y > this.height(me.x) - 340 && this.open(me.x, you.x);
+    // A jump on open ground, or on a bridge, is not repeated: it walks on below.
+    const below = !me.on && you.on && this.flat(you.on) && me.y > this.top(this.over(me.x) || 'ground', me.x) - 340 && this.open(me.x, you.x);
     if (this.trail.length && !below) this.trace(t);
     else this.near(t);
   }
@@ -100,6 +111,9 @@ export class Couple extends Apart {
     return me.x > on.x ? on.x - on.half : on.x + on.half;
   }
 
+  /** How fast it runs after the other one: faster when it is far behind. */
+  hurry(far) { return HURRY + clamp(far - 300, 0, 400); }
+
   /** Straight to the other one; `gap` is how near. */
   near(t, gap = this.stroll ? 0 : this.me.pushing ? 84 : this.gap) {
     const { me, you } = this;
@@ -109,7 +123,7 @@ export class Couple extends Apart {
     const free = this.stroll || me.pushing ? 5 : gap;
     if (Math.abs(far) > free + (you.goes || this.stroll || me.pushing ? 0 : 45)) you.goes = true;
     if (Math.abs(far) <= free) you.goes = false;
-    let goal = you.goes ? Math.sign(far) * clamp((Math.abs(far) - free) * 5 + 40, 0, Math.max(HURRY, Math.abs(me.vx) * 1.1)) : 0;
+    let goal = you.goes ? Math.sign(far) * clamp((Math.abs(far) - free) * 5 + 40, 0, Math.max(this.hurry(Math.abs(far)), Math.abs(me.vx) * 1.1)) : 0;
     // Hand in hand it walks exactly with the other one: behind by a step, the hands could not meet.
     // With children between them the way to its side is longer.
     const hurry = this.kids ? HURRY * 1.5 : HURRY;
@@ -137,13 +151,17 @@ export class Couple extends Apart {
     if (you.on && last.s - trail[0].s + Math.hypot(trail[0].x - you.x, trail[0].y - you.y) < this.gap) { you.vx = 0; you.look = Math.sign(me.x - you.x) || you.look; return; }
     // It jumps after the other one has landed, not together with it.
     if (you.on && !trail[0].on && !me.on && last.s - trail[0].s < 620) { you.vx = 0; you.look = Math.sign(me.x - you.x) || you.look; return; }
-    let left = (you.on && trail[0].on ? HURRY : Math.max(300, trail[0].speed * 1.08)) * t;
+    const hurry = this.hurry(last.s - trail[0].s);
+    let left = (you.on && trail[0].on ? hurry : Math.max(300, trail[0].speed * 1.08) * hurry / HURRY) * t;
     const x = you.x, y = you.y;
     // `leap` moves the end of a jump, so that it lands next to the other one.
     if (you.leap) you.x -= you.leap.now;
     while (trail.length && left > 0) {
-      const next = trail[0], far = Math.hypot(next.x - you.x, next.y - you.y);
-      if (far > left) { you.x += (next.x - you.x) * left / far; you.y += (next.y - you.y) * left / far; left = 0; break; }
+      // On its feet only the way along counts: what it stands on may be lower or higher now than it was for the other one.
+      const next = trail[0];
+      if (you.on && Math.abs(next.x - you.x) < 30 && Math.abs(next.y - you.y) > 60) you.on = null;
+      const rise = you.on ? 0 : next.y - you.y, far = Math.hypot(next.x - you.x, rise);
+      if (far > left) { you.x += (next.x - you.x) * left / far; you.y += rise * left / far; left = 0; break; }
       if (!you.on && next.on) { you.springs = 0; you.squash = -0.12; if (next.on.floats) next.on.dip += 10; }
       if (you.on && !next.on) { you.springs = 5; you.leap = this.leap(); }
       Object.assign(you, { x: next.x, y: next.y, on: next.on });
