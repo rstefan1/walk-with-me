@@ -72,7 +72,7 @@ def arbour(width=360, tall=440):
     return sheet.picture(), (mid, low - 2)
 
 
-def rosebush(blooms=True, width=230):
+def rosebush(blooms=True, width=300):
     tall = 210
     sheet = Sheet(width, tall)
     rng = np.random.default_rng(6)
