@@ -182,7 +182,7 @@ python3 tests/robot.py 0 1 2    # only these
 |:--|:--|
 | `python3 tests/robot.py` | every board can be played to its end |
 | `python3 tests/tasks.py` | missions that are played badly still come to an end |
-| `python3 tests/guide.py` | the arrow knows the next place in every mission |
+| `python3 tests/guide.py` | the arrow knows the next place in every mission, and hangs over every wheel, sled and last place |
 | `python3 tests/keys.py` | the keys for things and for gestures, also with full arms |
 | `python3 tests/touch.py` | walking, jumping and gestures by touch; every sound and song |
 | `python3 tests/hands.py` | walking hand in hand, with the children too |

@@ -2,7 +2,7 @@
 // Nothing here changes the game.
 import { FILES } from '../../assets/places.js';
 import { clamp, ease, mix, random } from '../core/random.js';
-import { aim, arrow } from './aim.js';
+import { aim, arrow, sign } from './aim.js';
 import { behind, before, eyes, patches } from './tasks-view.js';
 
 const GOLD = [1, 0.8, 0.36], WARM = [1, 0.76, 0.46], ROSE = [1, 0.55, 0.5], WHITE = [1, 1, 1], ICE = [0.7, 0.92, 1];
@@ -510,9 +510,12 @@ export class View {
     }
   }
 
-  /** [x, y, turn] of the arrow that shows where to go: over the next place, or at the edge of the picture, turned to where that place is. */
+  /** [x, y, turn] of the arrow that shows where to go: over the next place, or at the edge of the picture, turned to where that place is.
+   *  Over a wheel, a sled or the last place of a chapter it only hangs while that is in the picture. */
   leads() {
-    const { world } = this, hangs = arrow(world, aim(world));
+    const { world } = this, fixed = sign(world, this.left - 40, this.left + this.width + 40);
+    if (fixed !== null) return fixed && [fixed[0], fixed[1], 0];
+    const hangs = arrow(world, aim(world));
     if (!hangs) return null;
     const [x, y] = hangs, edge = clamp(x, this.left + 70, this.left + this.width - 70), k = clamp(Math.abs(x - edge) / 160, 0, 1);
     // On a narrow screen words are as wide as the screen: there it waits below them. On a wide one the buttons are lower.
