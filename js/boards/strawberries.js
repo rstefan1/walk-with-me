@@ -16,8 +16,7 @@ export default {
       b.quest('jam-done', b.targets[0].x - 300);
       b.shut('jam-done');
       b.say(60, ['girl', 'Păpădii uriașe! Vreau să suflu!'], ['he', 'Sunt prea sus pentru tine.'], ['she', 'Nu și dacă o ridicăm amândoi.']);
-      b.tip(80, 520, 'swing', { gone: 'blown' });
-      b.charm('dandelions', 'swing', 'blown', 'ridicați-o', { after: 'dandelions-blown' });
+      b.charm('dandelions', 'swing', 'blown', { after: 'dandelions-blown' });
       b.after('blown', -300, ['girl', 'Încă o dată! Încă o dată!'], ['he', 'Încă o dată… Mă dor brațele de fericire.']);
       b.photo(380, 'dandelions', 'Una, două și… sus!');
       b.walk(800).span(860).walk(900);
@@ -36,7 +35,7 @@ export default {
       b.floes(4);
       b.photo(260, 'boats', 'Bărcuța noastră');
       b.letter('summer-swing', 'Copiii nu țin minte ce le-ai cumpărat. Țin minte cine s-a oprit cu ei lângă o baltă.');
-      b.walk(500).span(900).walk(600).charm('dandelions', 'swing', 'again', 'ridicați-o', { after: 'dandelions-blown' });
+      b.walk(500).span(900).walk(600).charm('dandelions', 'swing', 'again', { after: 'dandelions-blown' });
       b.draw().walk(800);
     } },
 
@@ -53,7 +52,7 @@ export default {
       b.quest('rolling', x - 300);
       b.shut('rolling');
       b.say(80, ['girl', 'El când merge pe jos?'], ['he', 'La toamnă.'], ['girl', 'Atunci îl țin eu de mână.']);
-      b.walk(700).span(860).walk(500).charm('dandelions', 'swing', 'last', 'ridicați-o', { after: 'dandelions-blown' });
+      b.walk(700).span(860).walk(500).charm('dandelions', 'swing', 'last', { after: 'dandelions-blown' });
       b.walk(700);
       b.photo(240, 'pram', 'Plimbarea de seară');
       b.put('home1', 560, { deep: 0.9, glows: [[-250, -170, 170, 0.45], [270, -170, 170, 0.45]] }).put('pram', 880);

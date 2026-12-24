@@ -22,7 +22,8 @@ export const TIPS = {
   cheek: ['Ține apăsat <kbd>F</kbd>: un sărut pe obraz înflorește creanga', 'Ține degetul pe inimă: un sărut pe obraz înflorește creanga'],
   umbrella: ['Ține apăsate <kbd>F</kbd> și <kbd>→</kbd> împreună: stați sub aceeași umbrelă', 'Ține degetele pe inimă și pe săgeată împreună: stați sub aceeași umbrelă'],
   fly: ['Apasă <kbd>E</kbd> și vă ia vântul. Ține <kbd>Spațiu</kbd> ca să urcați', 'Apasă pe mână și vă ia vântul. Ține butonul de săritură ca să urcați'],
-  kiss: ['Ține apăsat <kbd>F</kbd>', 'Ține degetul pe inimă'],
+  kiss: ['Ține apăsat <kbd>F</kbd>: un sărut coboară stelele', 'Ține degetul pe inimă: un sărut coboară stelele'],
+  propose: ['Ține apăsat <kbd>F</kbd>: o întrebi, iar ceața se ridică', 'Ține degetul pe inimă: o întrebi, iar ceața se ridică'],
   dance: ['Ține apăsat <kbd>F</kbd>: dansați, iar panglica se desface', 'Ține degetul pe inimă: dansați, iar panglica se desface'],
   caress: ['Ține apăsat <kbd>F</kbd>: o mângâiere liniștește viscolul', 'Ține degetul pe inimă: o mângâiere liniștește viscolul'],
   forehead: ['Ține apăsat <kbd>F</kbd>: un sărut pe frunte risipește ceața', 'Ține degetul pe inimă: un sărut pe frunte risipește ceața'],
@@ -211,7 +212,7 @@ export class Words {
     const chance = plays ? this.world.chance() : null, love = plays ? this.world.heart() : null, prompt = $('prompt'), ready = Boolean(chance), warm = Boolean(love);
     if (this.ready !== ready) { this.ready = ready; $('act').classList.toggle('ready', ready); }
     if (this.warm !== warm) { this.warm = warm; $('love').classList.toggle('ready', warm); }
-    const ride = this.world.board.ride, text = !chance || chance.what === 'talk' ? '' : chance.thing.ask || (chance.what === 'ride' && ride.kind === 'umbrella' ? 'țineți-vă bine' : ASKS[chance.what]), sweet = love ? love.thing.ask || ASKS[love.what] : '';
+    const ride = this.world.board.ride, text = !chance || chance.what === 'talk' ? '' : chance.thing.ask || (chance.what === 'ride' && ride.kind === 'umbrella' ? 'țineți-vă bine' : ASKS[chance.what]), sweet = !love || love.thing.tip ? '' : love.thing.ask || ASKS[love.what];
     this.both(love && love.what === 'hands' ? love.thing : null, touch);
     if (prompt.hidden !== !(text || sweet)) prompt.hidden = !(text || sweet);
     if ((text || sweet) && this.asked !== text + '|' + sweet) {
@@ -276,14 +277,15 @@ export class Words {
     hide(tip, met || (this.met !== undefined && time >= this.met && time - this.met < PATIENT));
   }
 
-  /** How something is done: shown in its place, once for every player. */
+  /** How something is done: shown in its place, once for every player; what a gesture does is said wherever it opens the way. */
   advise(plays, touch) {
     const world = this.world, x = world.me.x, seen = this.state.seen, free = plays && !(world.sled && world.sled.rides);
-    const tip = free ? world.board.tips.find(one => x > one.x0 && x < one.x1 && !seen[one.text] && world.has(one)) : null, element = $('tip');
-    if (this.tip && this.tip !== tip) { if (world.time - this.since > 2) seen[this.tip.text] = true; this.tip = null; }
+    const knot = free && !world.scene ? world.knot() : null, near = free ? world.board.tips.find(one => x > one.x0 && x < one.x1 && !seen[one.text] && world.has(one)) : null;
+    const tip = knot && knot.tip ? knot.tip : near ? near.text : null, element = $('tip');
+    if (this.tip && this.tip !== tip) { if (world.time - this.since > 2) seen[this.tip] = true; this.tip = null; }
     if (tip && !this.tip) { this.tip = tip; this.since = world.time; }
     if (element.hidden !== !tip) element.hidden = !tip;
-    const key = tip ? tip.text + touch : null;
-    if (key && key !== this.told) { this.told = key; element.innerHTML = TIPS[tip.text][touch ? 1 : 0].replace('WHO', world.me.who === 'she' ? 'Tu o conduci pe ea.' : 'Tu îl conduci pe el.'); }
+    const key = tip ? tip + touch : null;
+    if (key && key !== this.told) { this.told = key; element.innerHTML = TIPS[tip][touch ? 1 : 0].replace('WHO', world.me.who === 'she' ? 'Tu o conduci pe ea.' : 'Tu îl conduci pe el.'); }
   }
 }

@@ -15,7 +15,7 @@ export default {
       b.after('asked', -300, ['she', 'Ce boltă frumoasă! Pentru cine e?'], ['he', 'Hai până sus. Îți spun acolo.']);
       b.walk(700).span(860);
       b.say(120, ['she', 'S-a lăsat ceața. Nu se mai vede drumul.'], ['he', 'Nu-i nimic. Am o întrebare și nu-mi trebuie drumul pentru ea.']);
-      b.charm('mist', 'propose', 'yes', 'întreab-o');
+      b.charm('mist', 'propose', 'yes');
       b.after('yes', -330, ['he', 'Vrei să mergi cu mine mai departe?'], ['she', 'Da! Oriunde duce.'], ['he', 'Și dacă plouă?'], ['she', 'Avem umbrelă.']);
       b.photo(420, 'ring', 'A zis da!', { pair: 'propose' });
       b.letter('autumn-dance', 'Să întrebi e un curaj. Să spui „da” e tot un curaj. Curajul cel mare începe a doua zi și ține toată viața.');
@@ -35,8 +35,7 @@ export default {
       b.quest('feast', x - 340);
       b.shut('feast');
       b.say(40, ['he', 'Ne-au legat drumul cu panglică!'], ['she', 'Așa e obiceiul. Trece doar cine dansează.']);
-      b.tip(60, 420, 'dance', { gone: 'untied' });
-      b.charm('ribbon', 'dance', 'untied', 'dansați', { after: 'ribbon-open' });
+      b.charm('ribbon', 'dance', 'untied', { after: 'ribbon-open' });
       b.after('untied', -320, ['she', 'M-ai călcat o singură dată.'], ['he', 'Am numărat două. Una nu ți-am spus-o.']);
       b.photo(260, 'ribbon', 'Primul dans, pe drum', { pair: 'dance' });
       b.walk(800).draw().walk(600).ledges(3);
@@ -61,7 +60,7 @@ export default {
       b.quest('music', x - 420);
       b.shut('music');
       b.say(40, ['she', 'Încă o panglică!'], ['he', 'Doamnă, îmi acordați acest dans?']);
-      b.charm('ribbon', 'dance', 'free', 'dansați', { after: 'ribbon-open' });
+      b.charm('ribbon', 'dance', 'free', { after: 'ribbon-open' });
       b.walk(700).span(860);
       for (const dx of [260, 1500, 2300]) b.put('lantern', dx, { shines: true, glows: [[18, -164, 420, 0.7]] });
       b.people.push({ kind: 'hora', dances: true, x: b.x + 880, scale: 0.94, lines: ['Hai la horă! Toată lumea, de mână!'] });

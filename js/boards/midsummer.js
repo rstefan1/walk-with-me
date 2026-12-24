@@ -62,7 +62,6 @@ export default {
       b.route.splice(last + 2, 0, { x: x + 230, y: b.y, wait: 'memory' });
       b.walk(800);
       b.say(-260, ['she', 'Aici se termină drumul.'], ['he', 'Nu se poate. Am trecut noi peste toate.'], ['she', 'Peste toate, împreună.'], ['he', 'Pot să te sărut?'], ['she', 'Da.']);
-      b.tip(100, 520, 'kiss', { gone: 'sky' });
       b.chasm('sky');
       b.say(-260, ['he', 'Mergem pe stele?'], ['she', 'Am mers.']);
       b.walk(800);

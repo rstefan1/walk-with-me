@@ -38,7 +38,6 @@ export default {
       b.storms.push({ x0: from - 200, x1: b.x + 2600, by: 'lanterns', calm: 'thaw' });
       b.to(500, 0);
       b.say(-120, ['she', 'Gheața a închis poteca. Și mi-e tare frig…'], ['he', 'Vino lângă mine.']);
-      b.tip(120, 520, 'hug', { needs: 'path', gone: 'thaw' });
       b.ice('thaw', { needs: undefined });
       b.say(-160, ['he', 'S-a topit!'], ['she', 'Mi-a trecut și frigul.']);
       b.tip(80, 700, 'stroll');
@@ -107,7 +106,7 @@ export default {
       b.spots.push({ kind: 'ledge', x: x + 760, y: y - 165, half: 128 });
       b.items.push({ kind: 'firewood', x: x + 420, ask: 'ia lemnele', goal: 'wood' }, { kind: 'firewood', x: x + 760, y: y - 165, ask: 'ia lemnele', goal: 'wood' }, { kind: 'firewood', x: x + 2050, ask: 'ia lemnele', goal: 'wood' });
       b.blocks.push({ kind: 'ice', x: x + 1420, half: 105, high: 450, opens: 'open1' });
-      b.knots.push({ x: x + 1250, gesture: 'hug', flag: 'open1', time: 2.6, ask: 'ține: îmbrățișare' });
+      b.knots.push({ x: x + 1250, gesture: 'hug', flag: 'open1', time: 2.6, tip: 'hug' });
       const hearth = x + 2750;
       b.scenery.push({ name: 'cabin', x: x + 2300, deep: 0.94, smokes: undefined }, { name: 'cabin-light', x: x + 2300, deep: 0.94, needs: 'lit', shines: true, glows: [[-215, -230, 260, 0.5], [214, -230, 260, 0.5], [0, -200, 260, 0.4]], smokes: [190, -830] });
       b.targets.push({ takes: ['firewood'], count: 3, x: hearth, flag: 'wood', ask: 'pune lemnele', shows: [] });

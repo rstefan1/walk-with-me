@@ -21,8 +21,7 @@ export default {
       b.storms.push({ x0: b.x - 200, x1: b.x + 2600, calm: 'calm' });
       b.woods(2200);
       b.say(200, ['she', 'Viscolul vine iar. Și acoperișul e atât de nou…'], ['he', 'Uită-te la mine. Doar la mine.']);
-      b.tip(300, 700, 'caress', { gone: 'calm' });
-      b.walk(400).charm('drift', 'caress', 'calm', 'mângâiere', { half: 150, high: 430 });
+      b.walk(400).charm('drift', 'caress', 'calm', { half: 150, high: 430 });
       b.after('calm', -300, ['she', 'S-a oprit.'], ['he', 'Se mai oprește și viscolul, dacă are cine să te țină de obraz.']);
       b.walk(900).floes(2).walk(800);
     } },
@@ -33,7 +32,7 @@ export default {
       b.say(-400, ['he', 'Prima noastră iarnă în casa noastră.'], ['she', 'Și primul nostru frig în casa noastră.'], ['he', 'Aduc lemne!']);
       b.walk(1000).floes(3).walk(600);
       b.storms.push({ x0: b.x, x1: b.x + 2400, calm: 'still' });
-      b.walk(500).charm('drift', 'caress', 'still', 'mângâiere', { half: 150, high: 430 });
+      b.walk(500).charm('drift', 'caress', 'still', { half: 150, high: 430 });
       b.walk(700).draw();
       b.letter('winter-home', 'O casă nu se face din scânduri. Se face din cine aprinde focul și din cine lasă lumina aprinsă până ajungi.');
       b.gap(240);
@@ -71,7 +70,7 @@ export default {
       b.woods(2600);
       b.storms.push({ x0: b.x - 200, x1: b.x + 2600, calm: 'hush' });
       b.say(80, ['he', 'Bate vântul tare. Ți-e frig?'], ['she', 'Puțin. Nu de vânt.']);
-      b.walk(500).charm('drift', 'caress', 'hush', 'mângâiere', { half: 150, high: 430 });
+      b.walk(500).charm('drift', 'caress', 'hush', { half: 150, high: 430 });
       b.after('hush', -300, ['she', 'O să ne pricepem?'], ['he', 'La început, nu. Dar o să fim doi.']);
       b.walk(700).span(860).walk(800);
       b.pin().to(1500, 0);

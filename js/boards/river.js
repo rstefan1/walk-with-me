@@ -20,8 +20,7 @@ export default {
       b.gap(210).walk(800);
       b.storms.push({ kind: 'mist', x0: b.x - 700, x1: b.x + 1500, calm: 'clear' });
       b.say(-300, ['he', 'S-a lăsat ceața. Nu te mai văd!'], ['she', 'Fă-mi cu mâna, ca să știu unde ești!']);
-      b.tip(60, 420, 'wave', { gone: 'clear' });
-      b.charm('mist', 'wave', 'clear', 'fă-i cu mâna');
+      b.charm('mist', 'wave', 'clear');
       b.say(-200, ['she', 'Acum te văd!']);
       b.walk(700).ledges(2).to(1050, 0).passed();
       b.say(-40, ['she', 'Poarta mea e închisă, iar roata ei e pe malul tău.'], ['he', 'O învârt eu!']);
@@ -71,7 +70,7 @@ export default {
       b.scenery.push({ name: 'river-bridge-mended', x: b.targets[0].x, needs: 'bridge' });
       b.storms.push({ kind: 'mist', x0: b.x + 200, x1: b.x + 2600, calm: 'dusk' });
       b.after('bridge', -300, ['she', 'Am legat și eu capătul de aici. Mai e un pic de ceață.'], ['he', 'Știu ce avem de făcut!']);
-      b.charm('mist', 'wave', 'dusk', 'fă-i cu mâna');
+      b.charm('mist', 'wave', 'dusk');
       b.memory(260, 'evening-river', 'Seara, pe două maluri').walk(800);
       b.go(b.x - 540, { wait: 'memory' });
       b.rest(500, null, 'oprește-te aici', [['she', 'Mâine urc la fân, peste deal.'], ['he', 'La fân? Și eu!'], ['she', 'Atunci… ne vedem pe același mal.']]);

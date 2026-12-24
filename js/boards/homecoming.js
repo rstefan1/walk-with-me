@@ -48,7 +48,7 @@ export default {
       b.after('shining', -380, ['boy', 'Uaaa…'], ['girl', 'Se vede din toată pădurea!']);
       b.storms.push({ x0: b.x - 100, x1: b.x + 2300, calm: 'sheltered' });
       b.say(80, ['she', 'Vine viscolul. Toți la mijloc!']);
-      b.walk(400).charm('drift', 'family', 'sheltered', 'îmbrățișare în patru', { half: 150, high: 430 });
+      b.walk(400).charm('drift', 'family', 'sheltered', { half: 150, high: 430 });
       b.photo(380, 'tree', 'Nici viscolul nu încape');
       b.letter('winter-four', 'Dacă ai ajuns până aici, ai mers mult. Uită-te lângă tine: cine e acolo, acela e „acasă”.');
       b.walk(500).draw().walk(800);

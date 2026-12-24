@@ -134,7 +134,7 @@ export class Builder {
   ice(flag, more) {
     const x = this.pin().x + 420;
     this.blocks.push(Object.assign({ kind: 'ice', x, half: 105, high: 450, opens: flag }, more));
-    this.knots.push({ x: x - 170, gesture: 'hug', flag, time: 2.4, ask: 'ține: îmbrățișare' });
+    this.knots.push({ x: x - 170, gesture: 'hug', flag, time: 2.4, tip: 'hug' });
     this.bare.push([x - 420, x + 300]);
     this.go(x - 230, { hug: flag });
     return this.to(800, 0).passed();
@@ -186,11 +186,11 @@ export class Builder {
     return this.go(this.x + dx, { wait: 'memory' }).to(dx + 200, 0).passed();
   }
 
-  /** Something in the way that opens for one gesture. */
-  charm(kind, gesture, flag, ask, more) {
+  /** Something in the way that opens for one gesture; the tip of that gesture says what it does. */
+  charm(kind, gesture, flag, more) {
     const x = this.pin().x + 420;
     this.blocks.push(Object.assign({ kind, x, half: 105, high: 450, opens: flag }, more));
-    this.knots.push({ x: x - 170, gesture, flag, time: 2.2, ask: 'ține: ' + ask, needs: more && more.asks });
+    this.knots.push({ x: x - 170, gesture, flag, time: 2.2, tip: gesture, needs: more && more.asks });
     this.bare.push([x - 420, x + 300]);
     this.go(x - 230, { hug: flag });
     return this.to(800, 0).passed();
@@ -213,7 +213,7 @@ export class Builder {
   /** A cliff with a bare tree before it: a kiss on the cheek, and its branches bloom and carry them. */
   boughs(flag) {
     const x = this.pin().x + 260, y = this.y;
-    this.knots.push({ x: x - 20, gesture: 'cheek', flag, time: 2.2, ask: 'ține: sărut pe obraz' });
+    this.knots.push({ x: x - 20, gesture: 'cheek', flag, time: 2.2, tip: 'cheek' });
     for (let k = 0; k < 3; k++) {
       this.spots.push({ kind: 'bough', x: x + 170 + k * 190, y: y - 158 * (k + 1), half: 136, needs: flag, late: 0.3 + k * 0.45, flip: k % 2 === 1 });
       this.gather(260 + 170 + k * 190, 158 * (k + 1) + 120, 2, 110, 0, y);
@@ -231,7 +231,7 @@ export class Builder {
   /** A chasm that nothing crosses, until the stars come down. */
   chasm(flag, needs) {
     const x0 = this.pin().x + 420, wide = 1500, y = this.y;
-    this.knots.push({ x: x0 - 190, gesture: 'kiss', flag, time: 2.6, needs, ask: 'ține: sărut' });
+    this.knots.push({ x: x0 - 190, gesture: 'kiss', flag, time: 2.6, needs, tip: 'kiss' });
     this.spots.push({ kind: 'stars', x: x0 + wide / 2, y, half: wide / 2 + 12, needs: flag });
     this.waters.push({ x0: x0 + 24, x1: x0 + wide - 24, y: y + 240 });
     this.x = x0;

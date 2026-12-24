@@ -21,8 +21,7 @@ export default {
       b.after('nest', 60, ['he', 'Cu cine seamănă?'], ['she', 'Când doarme, cu mine. Când plânge, cu tine.']);
       b.walk(700).span(860);
       b.say(60, ['she', 'S-a lăsat ceața. O s-o trezească răcoarea.'], ['he', 'Vino mai aproape.']);
-      b.tip(80, 500, 'forehead', { gone: 'clear' });
-      b.charm('mist', 'forehead', 'clear', 'sărut pe frunte');
+      b.charm('mist', 'forehead', 'clear');
       b.photo(360, 'three', 'În trei');
       b.walk(900).floes(3).walk(800);
     } },
@@ -66,7 +65,7 @@ export default {
       b.quest('road-lit', from);
       b.shut('road-lit');
       b.say(40, ['he', 'De aici nu mai sunt felinare.'], ['she', 'Și luna s-a ascuns după deal.'], ['he', 'Vino să-ți spun ceva, la ureche.']);
-      b.walk(400).charm('mist', 'forehead', 'moonrise', 'sărut pe frunte');
+      b.walk(400).charm('mist', 'forehead', 'moonrise');
       b.after('moonrise', -300, ['she', 'S-a întors luna!'], ['he', 'Și a adormit cineva.']);
       b.photo(360, 'moon', 'Noaptea albă');
       b.walk(700).floes(2).walk(600);

@@ -18,8 +18,7 @@ export default {
       b.shut('treasure');
       b.storms.push({ x0: b.x - 100, x1: b.x + 1500, kind: 'leaves', calm: 'still' });
       b.say(80, ['girl', 'Ne ia vântul!'], ['she', 'Toți lângă mine. Strâns, strâns!']);
-      b.tip(100, 520, 'family', { gone: 'still' });
-      b.charm('whirl', 'family', 'still', 'îmbrățișare în patru');
+      b.charm('whirl', 'family', 'still');
       b.after('still', -300, ['boy', 'Gata vântul.'], ['she', 'Gata. Nu ne-a găsit loc printre noi.']);
       b.photo(380, 'leaves', 'Toți patru');
       b.walk(600).ball();
@@ -40,7 +39,7 @@ export default {
       b.photo(300, 'kite', 'Zmeul nostru');
       b.walk(600).span(900).walk(500);
       b.letter('autumn-four', 'Într-o zi o să mergi mai încet și ei mai repede. Dacă azi îi aștepți tu, atunci o să te aștepte ei.');
-      b.charm('whirl', 'family', 'quiet', 'îmbrățișare în patru');
+      b.charm('whirl', 'family', 'quiet');
       b.draw().walk(900);
     } },
 
@@ -59,7 +58,7 @@ export default {
       b.to(440, 0).passed();
       b.quest('up', from);
       b.shut('up');
-      b.walk(500).charm('whirl', 'family', 'calm', 'îmbrățișare în patru');
+      b.walk(500).charm('whirl', 'family', 'calm');
       b.walk(700).floes(2).walk(600).to(500, -120);
       b.photo(260, 'hill', 'De aici se vede tot drumul');
       b.put('cloth', 1010).put('appletree', 1300, { deep: 0.95 });

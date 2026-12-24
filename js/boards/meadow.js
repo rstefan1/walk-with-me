@@ -55,8 +55,7 @@ export default {
       b.after('watered', x - 420 - b.x, ['he', 'A înflorit! Unul dintre ei e pentru tine.'], ['she', 'Un trandafir roșu…']);
       b.walk(600);
       b.say(40, ['she', 'Mărăcini până la cer. Pe aici nu trece nimeni.'], ['he', 'Am eu ceva ce s-ar putea să-i îmblânzească.']);
-      b.tip(60, 420, 'rose', { gone: 'arbour' });
-      b.charm('brambles', 'rose', 'arbour', 'trandafirul', { after: 'arbour' });
+      b.charm('brambles', 'rose', 'arbour', { after: 'arbour' });
       b.memory(200, 'red-rose', 'Trandafirul roșu').walk(800);
       b.go(b.x - 600, { wait: 'memory' });
       b.put('rosebush', 330, { scale: 0.9 }).put('rosebush', 720, { scale: 1.05, flip: true });

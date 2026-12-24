@@ -10,7 +10,6 @@ export default {
       b.say(-400, ['she', 'Mai știi? Acum un an eram pe două maluri.'], ['he', 'Și ți-am făcut cu mâna până m-a durut umărul.']);
       b.walk(1000).floes(2).walk(700).pile();
       b.say(-300, ['he', 'Creanga asta n-a înflorit. Și fără ea nu urcăm.'], ['she', 'Stai puțin. Vino mai aproape.']);
-      b.tip(60, 520, 'cheek', { gone: 'bloom1' });
       b.boughs('bloom1');
       b.say(-900, ['he', 'Cum ai făcut asta?'], ['she', 'Eu? Tu te-ai înroșit, ea a înflorit.']);
       b.memory(300, 'blossom', 'Creanga care a înflorit').walk(900);
