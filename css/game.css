@@ -1,0 +1,240 @@
+/* Kept to what browsers from 2018 know (iOS 12): no inset, gap in flex boxes, clamp, min or aspect-ratio without another way. */
+@font-face { font-family: "Baloo 2"; src: url(../assets/fonts/baloo2-latin.woff2) format("woff2"); font-weight: 400 800; font-display: swap; unicode-range: U+0000-00FF, U+2010-2026; }
+@font-face { font-family: "Baloo 2"; src: url(../assets/fonts/baloo2-latin-ext.woff2) format("woff2"); font-weight: 400 800; font-display: swap; unicode-range: U+0100-02BA; }
+
+:root { --cream: #fff4dc; --gold: #f0c25a; --dark: rgba(50, 31, 20, .9); --line: #c8954f; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #2f4566; color: var(--cream); font: 600 18px/1.25 "Baloo 2", "Trebuchet MS", sans-serif; overscroll-behavior: none; }
+body { position: fixed; top: 0; left: 0; right: 0; bottom: 0; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: none; }
+@media (max-height: 520px), (max-width: 520px) { html, body { font-size: 16px; } }
+@media (min-width: 760px) and (min-height: 700px) { html, body { font-size: 20px; } }
+@media (min-width: 1500px) and (min-height: 800px) { html, body { font-size: 22px; } }
+#game { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block; }
+#shade { position: absolute; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 46%, transparent 58%, rgba(16, 20, 36, .42) 120%); }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; padding: 0; margin: 0; }
+button:focus-visible { outline: 4px solid #fff; outline-offset: 3px; }
+svg { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; display: block; width: 100%; height: 100%; }
+
+#hud { position: absolute; z-index: 3; top: 14px; left: 14px; right: 14px; top: calc(14px + env(safe-area-inset-top)); left: calc(14px + env(safe-area-inset-left)); right: calc(14px + env(safe-area-inset-right)); display: flex; justify-content: space-between; pointer-events: none; }
+/* Plain spots of colour with an ink line, like the bubbles and the clothes of the two; no corner is quite like the other. */
+#counter, .round, .big, .small { color: #35241d; background: #fff6df; border: 3px solid #2a1a14; border-radius: 22px 26px 23px 27px / 25px 22px 26px 23px; box-shadow: inset 0 -5px 0 rgba(196, 150, 84, .32); }
+#counter { display: flex; align-items: center; height: 50px; padding: 0 14px 3px 12px; border-image: url(../assets/ui/said.png) 40 fill / 20px / 2px stretch; box-shadow: 0 4px 10px rgba(0, 0, 0, .25); }
+#counter svg { width: 28px; height: 28px; fill: #d6463c; stroke: #2a1a14; stroke-width: 2; }
+#counter b { font-size: 26px; font-weight: 800; line-height: 1; min-width: 1.3em; text-align: center; margin-left: 5px; }
+#counter.hop { animation: hop .3s; }
+@keyframes hop { 40% { transform: scale(1.12); } }
+.round { width: 50px; height: 50px; border-radius: 50%; padding: 9px 9px 11px; pointer-events: auto; }
+.round:active { transform: translateY(2px); }
+#sound .off, #sound.mute .on { display: none; }
+#sound.mute .off { display: inline; }
+
+#bubble { position: absolute; z-index: 4; top: 0; left: 0; margin: 0; max-width: 310px; max-width: min(88vw, 17em); padding: .45em .95em .5em; border-radius: 1.1em; color: #2c2233; background: #fbf3dd; border: 3px solid #24160e; border-image: url(../assets/ui/said.png) 40 fill / 20px / 3px stretch; font-size: 1.22em; font-weight: 700; line-height: 1.2; text-align: center; box-shadow: 0 6px 16px rgba(0, 0, 0, .3); cursor: pointer; }
+#bubble::after { content: ""; position: absolute; left: 50%; left: var(--tail, 50%); bottom: -23px; width: 30px; height: 29px; margin-left: -15px; background: url(../assets/ui/tail.png) center / 100% 100% no-repeat; }
+#bubble.aside::after { display: none; }
+#bubble b { display: block; font-size: .82em; font-weight: 800; }
+#bubble.she b { color: #7a3a8c; }
+#bubble.he b { color: #17687a; }
+#bubble.girl b { color: #c2266f; }
+#bubble.boy b { color: #1f56c4; }
+#bubble i { font-style: normal; color: #b3222a; margin-left: .35em; }
+kbd { display: inline-block; min-width: 1.9em; padding: .1em .5em .2em; margin: 0 .15em; border-radius: .4em; font: inherit; font-weight: 800; text-align: center; color: #35241d; background: #fffaf0; box-shadow: inset 0 0 0 2px #35241d, 0 .16em 0 #35241d; }
+/* What the keys do is always written in the same corner, off the road; between the buttons on a touch screen, and there one thing at a time. */
+#keys { position: absolute; z-index: 2; left: 14px; left: calc(14px + env(safe-area-inset-left)); bottom: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: flex-start; max-width: 42vw; pointer-events: none; }
+.by-touch #keys { left: 216px; right: 216px; bottom: 20px; align-items: center; max-width: none; }
+.by-touch #prompt:not([hidden]) + #tip { display: none; }
+#prompt { position: relative; padding: .4em .85em .5em .6em; border-radius: 1em; color: #35241d; background: #f3dcab; border: 3px solid #24160e; border-image: url(../assets/ui/told.png) 40 fill / 20px / 3px stretch; font-size: 1.1em; font-weight: 700; white-space: nowrap; box-shadow: 0 5px 12px rgba(0, 0, 0, .3); }
+#prompt:not(:last-child) { margin-bottom: 8px; }
+#prompt p { margin: 0; }
+#prompt kbd { margin-right: .35em; }
+#prompt p + p { margin-top: .25em; }
+#prompt p[hidden] { display: none; }
+.by-touch #prompt kbd { display: none; }
+.by-touch #prompt { padding-left: .7em; }
+#prompt.both { font-size: 1.35em; }
+#prompt.both kbd { margin-right: .1em; }
+#prompt.both span { margin-left: .35em; }
+#prompt.both i { font-style: normal; margin: 0 .1em; }
+#prompt.both kbd:nth-of-type(1) { color: #b3222a; }
+#prompt.both kbd.held, #prompt.both kbd.held:nth-of-type(1) { color: #fff; background: #c2363f; box-shadow: inset 0 0 0 2px #35241d, 0 0 0 .14em #ffd98a; }
+.by-touch #prompt.both { font-size: 1.15em; }
+.by-touch #prompt.both kbd { display: inline-block; }
+.by-touch #prompt.both kbd[hidden] { display: none; }
+/* Only its opacity changes: nothing has to be painted again. */
+#prompt.both::after { content: ""; position: absolute; top: -3px; left: -3px; right: -3px; bottom: -3px; border-radius: inherit; border: 3px solid #ffe3a0; box-shadow: 0 0 22px rgba(255, 170, 180, .85); opacity: 0; animation: beat 1.1s infinite; }
+@keyframes beat { 50% { opacity: 1; } }
+#tip { padding: .55em 1.4em .65em; border-radius: 1.2em; color: #35241d; background: #f3dcab; border: 3px solid #24160e; border-image: url(../assets/ui/told.png) 40 fill / 20px / 3px stretch; box-shadow: 0 5px 12px rgba(0, 0, 0, .3); font-size: 1.1em; font-weight: 600; line-height: 1.6; animation: fade .5s; }
+.by-touch #tip { line-height: 1.25; text-align: center; }
+
+.touch { position: absolute; z-index: 3; bottom: 18px; bottom: calc(18px + env(safe-area-inset-bottom)); touch-action: none; color: rgba(255, 244, 220, .95); }
+#pad { left: 14px; left: calc(14px + env(safe-area-inset-left)); display: flex; width: 196px; height: 94px; }
+#pad span { flex: 1; pointer-events: none; opacity: .9; }
+#pad i { display: block; height: 100%; background: url(../assets/ui/arrow.png) center / 92px 92px no-repeat; }
+#pad span:first-child i { transform: scaleX(-1); }
+#jump, #act, #love { width: 98px; height: 98px; background: center / 100% 100% no-repeat; opacity: .9; }
+#jump { right: 16px; right: calc(16px + env(safe-area-inset-right)); background-image: url(../assets/ui/jump.png); }
+#act { right: 122px; right: calc(122px + env(safe-area-inset-right)); width: 88px; height: 88px; background-image: url(../assets/ui/act.png); }
+#love { right: 24px; right: calc(24px + env(safe-area-inset-right)); bottom: 126px; bottom: calc(126px + env(safe-area-inset-bottom)); width: 88px; height: 88px; background-image: url(../assets/ui/love.png); }
+#act.ready, #love.ready, #pad.right span:last-child, #pad.left span:first-child { animation: learn 1.1s infinite; opacity: 1; }
+#pad.right span:last-child i, #pad.left span:first-child i { background-image: url(../assets/ui/arrow-red.png); }
+#act.ready, #love.ready { border-radius: 50%; box-shadow: 0 0 0 4px rgba(255, 227, 160, .9); }
+#pad[data-way="-1"] span:first-child, #pad[data-way="1"] span:last-child, #jump.held, #act.held, #love.held { animation: none; opacity: 1; transform: translateY(4px) scale(.93); }
+@keyframes learn { 50% { transform: scale(1.1); } }
+
+/* A memory: the picture that was just taken, on its paper. */
+#photo { position: absolute; z-index: 3; top: 76px; right: 20px; width: 250px; padding: 10px 10px 6px; background: #fffaf0; color: #3a2a3f; border-radius: 4px; box-shadow: 0 10px 26px rgba(0, 0, 0, .45); transform: rotate(3deg); animation: drop .5s; pointer-events: none; }
+#photo img { display: block; width: 100%; }
+#photo p { margin: 6px 0 0; text-align: center; font-weight: 700; line-height: 1.15; }
+@keyframes drop { from { transform: translateY(-60px) rotate(-6deg); opacity: 0; } }
+@media (max-height: 520px) { #photo { width: 190px; font-size: 14px; } }
+@media (max-width: 520px) { #photo { width: 180px; font-size: 14px; } }
+
+.cover { position: absolute; z-index: 5; top: 0; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(20, 26, 44, .55); animation: fade .3s; }
+/* A letter stands in its open envelope: the sheet, then the front of the envelope. */
+#paper div { position: relative; width: 32em; max-width: 94vw; padding: 34px 26px 0; text-align: center; animation: rise .45s; }
+#paper p { position: relative; margin: 0; padding: .4em .5em 106px; border: 38px solid transparent; border-width: 38px 26px; -webkit-border-image: url(../assets/ui/letter.png) 42 28 fill round; border-image: url(../assets/ui/letter.png) 42 28 fill round; color: #3a2420; font-size: 1.35em; line-height: 1.4; }
+#paper p::before { content: ""; position: absolute; left: 50%; top: -66px; width: 62px; height: 62px; margin-left: -31px; background: url(../assets/ui/seal.png) center / 100% 100% no-repeat; }
+#paper u { position: absolute; left: 0; right: 0; bottom: 0; height: 150px; background: url(../assets/ui/pocket.png) center / 100% 100% no-repeat; }
+#paper .big { position: absolute; left: 0; right: 0; bottom: 34px; width: -webkit-max-content; width: max-content; margin: 0 auto; }
+@keyframes rise { from { transform: translateY(40px); } }
+@media (max-width: 520px) { #paper div { padding: 34px 14px 0; } #paper p { font-size: 1.25em; padding-left: 0; padding-right: 0; } }
+
+.card { position: absolute; z-index: 4; top: 0; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 9vh 1em 0; text-align: center; animation: fade .5s; pointer-events: none; }
+.card > * { pointer-events: auto; }
+@keyframes fade { from { opacity: 0; } }
+.card h1, .card h2 { margin: 0; font-weight: 800; line-height: .95; text-shadow: 0 3px 0 #5b3218, 0 5px 0 #2a1a14, 0 8px 26px rgba(20, 30, 60, .8); }
+.card h1 { font-size: 4.6em; }
+.card h1 small { display: block; font-size: .42em; margin-top: .35em; color: #ffe9a8; }
+.card h2 { font-size: 2.6em; }
+.card p { margin: .5em 0 0; max-width: 30em; font-size: 1.3em; text-shadow: 0 2px 8px rgba(0, 0, 0, .8); }
+/* The board with the name hangs from the top edge of the screen. */
+#title, #end.final { padding-top: 0; }
+#title { background: linear-gradient(rgba(26, 34, 58, .5), transparent 60%); }
+#title h1, #end h1 { transform-origin: 50% 0; animation: hang 1.6s ease-out; }
+#title img { display: block; width: 430px; max-width: 74vw; height: auto; }
+#menu, #sure { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; max-width: 34em; }
+#menu .big, #sure .big { margin: .5em .35em 0; min-height: 48px; }
+#menu .small { margin: .7em .35em 0; }
+#menu .big small { display: block; margin-top: .25em; font-size: .6em; font-weight: 700; }
+/* The second of two large buttons, cream like the small ones. */
+#start:not([hidden]) + .big, #no { color: #35241d; background: #fff6df; box-shadow: inset 0 -6px 0 rgba(196, 150, 84, .32); }
+#sure p { width: 100%; max-width: none; padding: .5em 1em .6em; border-radius: 1.2em; background: var(--dark); font-size: 1.15em; text-shadow: none; }
+@keyframes hang { from { transform: translateY(-105%); } 35% { transform: rotate(1.6deg); } 60% { transform: rotate(-1deg); } 82% { transform: rotate(.4deg); } }
+@media (max-height: 520px) { #title img { width: 62vh; min-width: 220px; } #title .big { margin-top: .2em; } }
+@media (max-height: 360px) { #title .big { font-size: 1.05em; min-height: 44px; } #title .small { margin-top: .3em; min-height: 44px; } }
+#end { background: rgba(20, 26, 44, .28); padding-top: 5vh; }
+/* The very end: a board like the one with the name, and the last picture stays bright below. */
+#end.final { background: linear-gradient(rgba(20, 26, 44, .5), transparent 70%); }
+#end h1 img { display: block; width: 360px; max-width: 62vw; height: auto; }
+#end.final #tale { margin-top: .2em; font-size: 1.3em; font-weight: 700; }
+#end.final #album { display: none; }
+#end.final #sum { margin: .2em auto .35em; max-width: 30em; font-size: 1.05em; }
+/* The two buttons at the bottom, so that the four of them are seen. */
+#end.final #again, #end.final #keep { position: absolute; bottom: 5vh; margin: 0; min-height: 52px; }
+#end.final #again { right: 50%; margin-right: -3em; }
+#end.final #keep { left: 50%; margin-left: 4.8em; }
+@media (orientation: portrait) { #end.final #again, #end.final #keep { left: 0; right: 0; margin: 0 auto; width: -webkit-max-content; width: max-content; } #end.final #again { bottom: 15vh; } }
+@media (max-height: 520px) { #end h1 img { width: 48vh; min-width: 170px; } }
+#album { display: flex; justify-content: center; margin: 14px 0 0; }
+#album figure { margin: 0 8px; width: 190px; padding: 7px 7px 5px; background: #fffaf0; color: #3a2a3f; border-radius: 3px; box-shadow: 0 8px 20px rgba(0, 0, 0, .4); }
+#album figure:nth-child(odd) { transform: rotate(-2deg); }
+#album figure:nth-child(even) { transform: rotate(1.6deg); }
+#album img { display: block; width: 100%; }
+#album figcaption { margin-top: 4px; font-size: 15px; line-height: 1.15; font-weight: 700; }
+.big { margin-top: 1em; font-size: 1.4em; font-weight: 800; line-height: 1; padding: .62em 1.3em .7em; border-radius: 1.5em 1.75em 1.55em 1.8em / 1.7em 1.5em 1.75em 1.55em; color: #fff7e4; background: #c8403a; box-shadow: inset 0 -6px 0 rgba(90, 14, 22, .42), inset 0 3px 0 rgba(255, 190, 160, .45); }
+.small { margin-top: .8em; font-size: 1.1em; font-weight: 700; line-height: 1; padding: .5em 1.1em .6em; min-height: 48px; }
+.big:active, .small:active { transform: translateY(3px); }
+@media (max-height: 520px) { .card { padding-top: 5vh; } .card h1 { font-size: 3.4em; } .card h2 { font-size: 1.8em; } #end { padding-top: 2vh; } #end p { font-size: 1.02em; margin-top: .3em; } #album { margin-top: 8px; } #album figure { width: 128px; } #album figcaption { font-size: 12.500px; } #end .big { margin-top: .6em; font-size: 1.15em; } }
+@media (orientation: portrait) {
+  .card { padding-top: 14vh; }
+  .card h1 { font-size: 3.5em; }
+  #end { padding-top: 8vh; }
+  .by-touch #keys { left: 10px; right: 10px; bottom: 226px; bottom: calc(226px + env(safe-area-inset-bottom)); align-items: flex-start; }
+}
+/* The smallest phones, lying down: smaller buttons and words, so that something of the road is left. */
+@media (max-height: 360px) {
+  #pad { width: 162px; height: 78px; }
+  #pad i { background-size: 76px 76px; }
+  #jump { width: 80px; height: 80px; }
+  #act { width: 74px; height: 74px; right: 102px; right: calc(102px + env(safe-area-inset-right)); }
+  #love { width: 74px; height: 74px; bottom: 104px; bottom: calc(104px + env(safe-area-inset-bottom)); }
+  #bubble { font-size: 1em; padding: .3em .8em .35em; }
+  #prompt { font-size: .92em; }
+}
+/* On a small phone lying down there is no room between the buttons: the tip is above. */
+@media (orientation: landscape) and (max-width: 700px) { .by-touch #keys { left: 180px; right: 180px; bottom: 14px; } .by-touch #prompt { white-space: normal; text-align: center; } .by-touch #tip { position: fixed; top: 64px; left: 8vw; right: 8vw; padding-top: .3em; padding-bottom: .35em; font-size: .92em; } }
+@media (max-width: 460px) {
+  #act { right: 122px; right: calc(122px + env(safe-area-inset-right)); bottom: 126px; bottom: calc(126px + env(safe-area-inset-bottom)); }
+  .card h1 { font-size: 3em; }
+  .card h2 { font-size: 1.9em; }
+  #album figure { width: 31%; margin: 0 4px; padding: 5px 5px 4px; }
+  #album figcaption { font-size: 12.500px; }
+}
+
+/* The album. */
+#book { background: rgba(28, 34, 54, .94); padding-top: 4vh; overflow-y: auto; -webkit-overflow-scrolling: touch; pointer-events: auto; z-index: 5; padding-bottom: 2vh; }
+#book .when { margin: .2em 0 0; font-size: 1.05em; font-weight: 700; color: #ffe9a8; }
+#book .when:empty { display: none; }
+#book .page { display: flex; justify-content: center; flex-wrap: wrap; width: 100%; margin: 12px 0 0; }
+#book figure { margin: 6px 10px; width: 250px; padding: 9px 9px 7px; background: #fffaf0; color: #3a2a3f; border-radius: 3px; box-shadow: 0 8px 20px rgba(0, 0, 0, .4); }
+#book figure:nth-child(odd) { transform: rotate(-1.4deg); }
+#book figure:nth-child(even) { transform: rotate(1.2deg); }
+#book img { display: block; width: 100%; }
+#book figure.empty::before { content: ""; display: block; padding-top: 72%; background: #e6dcc8; border: 2px dashed #b7a88c; }
+#book figcaption { margin-top: 6px; min-height: 1.2em; line-height: 1.2; font-weight: 700; }
+#book .letter { max-width: 32em; font-size: 1.12em; line-height: 1.35; }
+#book nav { display: flex; align-items: center; justify-content: center; margin-top: .7em; }
+#book nav b { min-width: 5em; }
+#book nav button { font-size: 1.7em; line-height: 1; }
+#book nav button:disabled { opacity: .3; }
+#book .big { margin-top: .6em; font-size: 1.15em; flex-shrink: 0; }
+#book .small { margin-top: .7em; flex-shrink: 0; }
+@media (max-height: 520px) { #book { padding-top: 1vh; padding-bottom: 0; } #book figure { width: 132px; margin: 2px 7px; padding: 6px 6px 4px; font-size: 13px; } #book .page { margin-top: 5px; } #book .letter { margin-top: .3em; font-size: .95em; } #book nav { margin-top: .2em; } #book .big { font-size: 1em; margin-top: .2em; min-height: 44px; } #book .small { margin: .2em 0 0 .8em; font-size: 1em; } #book .big, #book .small { min-height: 44px; padding-top: .3em; padding-bottom: .4em; } #book .round { width: 44px; height: 44px; padding: 0 0 4px; } }
+@media (max-width: 460px) { #book figure { width: 40%; margin: 5px 6px; font-size: 13px; } }
+
+/* Buttons that are seen together are equally high; only their width follows the words. */
+#menu .big, #menu .small { height: 3.7rem; min-height: 0; padding-top: 0; padding-bottom: .15em; margin-top: .6rem; }
+#sure .big, #end .big, #end .small, #end.final #again, #end.final #keep, #book > .big, #book > .small { height: 3rem; min-height: 0; padding-top: 0; padding-bottom: .15em; }
+@media (max-height: 520px) { #menu .big, #menu .small { height: 3.3rem; } }
+
+/* A sheet of paper with a seam above and below: the names of the boards, and what has happened. */
+.sheet { box-sizing: border-box; max-width: 92vw; padding: 12px 26px 14px; color: #35241d; background: #fbf3dd; border: 3px solid #24160e; border-radius: 20px; border-image: url(../assets/ui/said.png) 40 fill / 20px / 3px stretch; box-shadow: 0 10px 28px rgba(16, 20, 36, .45); }
+.sheet::before, .sheet::after { content: ""; display: block; height: 15px; margin: 0 -8px; background: url(../assets/ui/stitch.png) center / 32px 15px repeat-x; }
+
+#end .sheet { flex-shrink: 0; }
+#end .row { display: flex; align-items: center; justify-content: center; margin-top: 1em; }
+#end .row .big, #end .row .small { margin: 0 .4em; }
+#end .sheet h2 { margin-top: .3em; color: #b3222a; text-shadow: none; }
+#end .sheet p { margin: .35em auto 0; font-size: 1.2em; font-weight: 600; line-height: 1.25; text-shadow: none; }
+#end .sheet #sum { margin-bottom: .5em; font-size: 1.1em; }
+@media (max-height: 520px) { #end .sheet { padding: 5px 22px 7px; } #end .sheet p { margin-top: .15em; font-size: 1em; } #end .sheet #sum { margin-bottom: .2em; font-size: .95em; } #end .sheet h2 { margin-top: .1em; } #end .sheet::before, #end .sheet::after { height: 12px; background-size: 26px 12px; } }
+
+/* Between two boards: the picture of the chapter. */
+#veil { position: absolute; z-index: 6; top: 0; left: 0; right: 0; bottom: 0; background: #2f4566 50% 82% / cover no-repeat; text-align: center; opacity: 0; transition: opacity .45s; pointer-events: none; }
+#veil.on { opacity: 1; }
+#veil .sheet { position: absolute; top: 9%; left: 50%; min-width: 19em; -webkit-transform: translateX(-50%); transform: translateX(-50%); }
+#veil i { display: block; margin-top: .5em; font-style: normal; font-size: 1.1em; font-weight: 700; color: #2b6d7c; }
+#veil i:empty { display: none; }
+#veil b { display: block; margin-top: .12em; font-size: 2.7em; line-height: 1.05; font-weight: 800; color: #b3222a; }
+#veil span { display: block; margin: .3em 0 .5em; font-size: 1.2em; font-weight: 700; }
+@media (max-height: 520px) { #end .row { margin-top: .5em; } #veil { background-position: 50% 55%; } #veil .sheet { top: 4%; padding: 6px 22px 8px; } #veil b { font-size: 1.9em; } #veil i { margin-top: .25em; font-size: 1em; } #veil span { margin: .1em 0 .25em; font-size: 1em; } #veil .sheet::before, #veil .sheet::after { height: 12px; background-size: 26px 12px; } }
+#curtain { position: absolute; z-index: 9; top: 0; left: 0; right: 0; bottom: 0; background: #2f4566; display: flex; align-items: center; justify-content: center; transition: opacity .6s; }
+#curtain.open { opacity: 0; pointer-events: none; }
+/* Fetched while the curtain is down, so that no button comes in late. */
+#curtain::after { content: url(../assets/ui/said.png) url(../assets/ui/tail.png) url(../assets/ui/told.png) url(../assets/ui/stitch.png) url(../assets/ui/arrow.png) url(../assets/ui/arrow-red.png) url(../assets/ui/jump.png) url(../assets/ui/act.png) url(../assets/ui/love.png) url(../assets/ui/letter.png) url(../assets/ui/seal.png) url(../assets/ui/pocket.png); position: absolute; width: 0; height: 0; overflow: hidden; }
+#bar { width: 60vw; max-width: 260px; min-height: 12px; border-radius: 8px; background: rgba(255, 244, 220, .16); overflow: hidden; text-align: center; }
+#bar span { display: block; height: 12px; width: 4%; background: linear-gradient(90deg, #d79a35, #ffe597); border-radius: 8px; transition: width .3s; }
+/* The smallest phones, lying down: all of it still has to be seen at once. */
+@media (max-height: 360px) {
+  #end { padding-top: 1vh; }
+  #end .sheet h2 { font-size: 1.5em; }
+  #end .sheet p { font-size: .9em; max-width: 34em; }
+  #end .sheet #sum { font-size: .85em; }
+  #end:not(.final) #album { margin-top: 4px; }
+  #end #album figure { width: 92px; padding: 4px 4px 3px; }
+  #end #album figcaption { font-size: 11px; }
+  #end:not(.final) .row .big, #end:not(.final) .row .small { height: 2.6rem; }
+  #veil .sheet { top: 2%; }
+  #veil b { font-size: 1.5em; }
+  #veil i, #veil span { font-size: .9em; }
+}

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2f4566">
+<meta name="description" content="Hai cu mine: un joc liniștit despre doi oameni și un drum. Ea și el, patru anotimpuri, satele și dealurile Bucovinei.">
+<title>Hai cu mine</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+<canvas id="game" aria-label="Ea și el, pe drum"></canvas>
+<div id="shade" aria-hidden="true"></div>
+
+<div id="hud" hidden>
+  <div id="counter"><svg viewBox="0 0 24 24"><path d="M12 21C5 15.500 2.500 12 2.500 8.300 2.500 5.300 4.800 3.200 7.400 3.200c1.900 0 3.600 1 4.600 2.800 1-1.800 2.700-2.800 4.600-2.800 2.600 0 4.900 2.100 4.900 5.100 0 3.700-2.500 7.200-9.500 12.700z"/></svg><b id="count">0</b></div>
+  <button id="sound" class="round" aria-label="Sunet"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16.500 9a4 4 0 010 6M19 6.500a8 8 0 010 11"/><path class="off" d="M17 10l4 4M21 10l-4 4"/></svg></button>
+</div>
+<p id="bubble" role="status" hidden><b></b><span></span><i>▸</i></p>
+<div id="keys"><div id="prompt" hidden><p><kbd>E</kbd><span></span></p><p><kbd>F</kbd><i hidden>+</i><kbd hidden>→</kbd><span></span></p></div>
+<div id="tip" hidden></div></div>
+
+<div id="pad" class="touch" hidden data-way="0"><span><i></i></span><span><i></i></span></div>
+<div id="act" class="touch" hidden></div>
+<div id="love" class="touch" hidden></div>
+<div id="jump" class="touch" hidden></div>
+
+<div id="photo" hidden><img alt=""><p></p></div>
+<div id="paper" class="cover" hidden><div><p></p><u></u><button id="fold" class="big">Mai departe</button></div></div>
+
+<div id="title" class="card" hidden><h1><img src="assets/ui/title.png" width="760" height="280" alt="Hai cu mine"></h1><div id="menu"><button id="start" class="big" hidden>Continuă<small></small></button><button id="anew" class="big">Joc nou</button><button id="pages" class="small" hidden>Albumul</button></div><div id="sure" hidden><p>Începeți de la capăt? Drumul și albumul de până acum se pierd.</p><button id="yes" class="big">Da, joc nou</button><button id="no" class="big">Nu, înapoi</button></div></div>
+<div id="end" class="card" hidden><h1 hidden><img width="620" height="280" alt="Sfârșit"></h1><div class="sheet"><h2></h2><p id="tale"></p><div id="album"></div><p id="sum"></p></div><div class="row"><button id="again" class="big">Mai departe</button><button id="keep" class="small">Albumul</button></div></div>
+<div id="book" class="card" hidden><h2></h2><p class="when"></p><div class="page"></div><p class="letter"></p><nav><button class="round" aria-label="Pagina dinainte">‹</button><b></b><button class="round" aria-label="Pagina următoare">›</button></nav><button class="big">Mergem iar pe aici</button><button class="small">Închide albumul</button></div>
+<div id="veil"><div class="sheet"><i></i><b></b><span></span></div></div>
+<div id="curtain"><div id="bar"><span></span></div></div>
+<noscript>Jocul are nevoie de JavaScript.</noscript>
+<script type="module" src="js/main.js"></script>
+<script nomodule>document.getElementById('bar').textContent = 'Browserul acesta e prea vechi pentru joc. Încearcă să-l actualizezi.';</script>
+</body>
+</html>
