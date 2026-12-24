@@ -84,13 +84,13 @@ TOES = {'near leg': (-6, 4), 'far leg': (3, 5), 'near toe': 26, 'far toe': 26}
 
 
 def flower(outfit, size=1.0):
-    """He gives her a red rose; there is still an arm's length between them."""
+    """He gives her a red rose and she reaches for it; her hand stays below the leaves and off his, so that each of them is seen."""
     stage = Stage(-190, -430, 190, 24, size)
-    she = someone(stage, 'she', outfit, LEGS, -70, 1, mouth='laugh', gaze=(.05, .02), **{'near arm': (20, 96), 'near hand': 'soft', 'far arm': ('to', 2, -218, 1)})
-    he = someone(stage, 'he', outfit, LEGS, 78, -1, gaze=(.06, .03), lean=5, **{'near arm': (-22, 12), 'far arm': ('to', 12, -206, 1), 'far hand': 'hold'})
-    weave(stage, [(she, 'hair, far leg, near leg, body, head, near arm'), (he, 'hair, far leg, near leg')])
-    bloom(stage, 8, -206)
-    weave(stage, [(she, 'far arm'), (he, 'far arm, body, head, near arm')])
+    she = someone(stage, 'she', outfit, LEGS, -70, 1, mouth='laugh', gaze=(.05, .02), **{'near arm': (-8, 14), 'far arm': ('to', -18, -200, 1), 'far hand': 'flat'})
+    he = someone(stage, 'he', outfit, LEGS, 78, -1, gaze=(.06, .03), lean=5, **{'near arm': (-22, 12), 'far arm': ('to', 20, -192, 1), 'far hand': 'hold'})
+    weave(stage, [(she, 'hair, far leg, near leg, far arm, body, head, near arm'), (he, 'hair, far leg, near leg')])
+    bloom(stage, 16, -192)
+    weave(stage, [(he, 'far arm, body, head, near arm')])
     return stage.picture()
 
 
