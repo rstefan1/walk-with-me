@@ -54,9 +54,19 @@ export class Builder {
   /** A hollow with steep sides and a round bottom. */
   basin(wide, deep) { return this.to(26, deep * 0.6).to(34, deep * 0.4).to(wide - 120, 0).to(34, -deep * 0.4).to(26, -deep * 0.6); }
 
+  /** The road ends here, at water: a row of hearts that follows the road and reaches past its edge is drawn in, so that all of them hang over the road. */
+  shore() {
+    const end = this.pin().x - 80;
+    for (const row of this.hearts) {
+      const [x, , , wide, , , level] = row, from = x - wide / 2;
+      if (level === undefined && from < end && x + wide / 2 > end) { row[0] = (from + end) / 2; row[3] = end - from; }
+    }
+    return this;
+  }
+
   /** Deep, soft snow between two edges; a brook where there is no snow. */
   gap(wide = 230) {
-    const x0 = this.pin().x, y = this.y, snow = this.season === 'winter';
+    const x0 = this.shore().x, y = this.y, snow = this.season === 'winter';
     this.waters.push({ x0: x0 + 24, x1: x0 + wide - 24, y: y + 62, snow });
     this.gather(wide / 2, 260, 3, 190, 30, y);
     this.basin(wide, snow ? 170 : 320);
@@ -80,7 +90,7 @@ export class Builder {
 
   /** Water crossed from floe to floe. */
   floes(count = 3) {
-    const wide = 190 + count * 265, x0 = this.pin().x, y = this.y;
+    const wide = 190 + count * 265, x0 = this.shore().x, y = this.y;
     this.waters.push({ x0: x0 + 16, x1: x0 + wide - 16, y: y + 58 });
     for (let k = 0; k < count; k++) {
       this.spots.push({ kind: this.kinds[0], x: x0 + 225 + k * 265, y: y + 30, half: 104, floats: true, scale: 1 });
